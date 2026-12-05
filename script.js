@@ -100,11 +100,13 @@ hydrateB64Icons();
 
 const viewAllBtn = document.getElementById('viewAllBtn');
 const currentGrid = document.getElementById('currentGrid');
+const viewAllLabel = viewAllBtn.firstChild;
+const collapsedLabel = viewAllLabel.nodeValue;
 viewAllBtn.addEventListener('click',function(){
   const open = viewAllBtn.getAttribute('aria-expanded') === 'true';
   viewAllBtn.setAttribute('aria-expanded',String(!open));
   currentGrid.classList.toggle('expanded',!open);
-  viewAllBtn.childNodes[0].nodeValue = open ? 'Show 1 more server ' : 'Show fewer servers ';
+  viewAllLabel.nodeValue = open ? collapsedLabel : 'Show fewer servers ';
 
   if(!open){
     requestAnimationFrame(function(){
