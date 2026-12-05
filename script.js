@@ -68,18 +68,42 @@ function enterPortfolio(){
 function startWritingReveal(){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const targets = document.querySelectorAll(
-    'main :is(h2,h3,h4,p,.card-highlight,.card-top span,.card-context,.stat > span,.rank-list li > span,.server-channel > span,.server-layout-head > span,.role-group-head > span:first-child,.capability-tags > span), .footer span'
-  );
+  const headings = [...document.querySelectorAll('main h1, main h2, main h3, main h4')];
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      entry.target.classList.add('is-writing');
+      typeHeading(entry.target);
       observer.unobserve(entry.target);
     }
-  }, {threshold:.15});
+  }, {threshold:.2});
 
-  targets.forEach(target => observer.observe(target));
+  headings.filter((_, index) => index % 2 === 0).forEach(heading => observer.observe(heading));
+}
+
+function typeHeading(heading){
+  heading.setAttribute('aria-label', heading.textContent.replace(/\s+/g,' ').trim());
+  const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+  const textNodes = [];
+  while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+  let position = 0;
+  const startDelay = heading.tagName === 'H1' ? 250 : 100;
+  for (const text of textNodes) {
+    const letters = document.createDocumentFragment();
+    for (const character of text.data) {
+      if (/\s/.test(character)) {
+        letters.append(character);
+        continue;
+      }
+      const letter = document.createElement('i');
+      letter.className = 'typed-letter';
+      letter.setAttribute('aria-hidden', 'true');
+      letter.style.setProperty('--letter-delay', `${startDelay + position++ * 24}ms`);
+      letter.textContent = character;
+      letters.append(letter);
+    }
+    text.replaceWith(letters);
+  }
 }
 
 if(showIntro){
