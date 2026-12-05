@@ -121,24 +121,22 @@ addEventListener('scroll',function(){
 },{passive:true});
 
 const cursorGlow = document.getElementById('cursorGlow');
-if(matchMedia('(pointer:fine)').matches){
-  let gx = innerWidth/2, gy = innerHeight/2, tx = gx, ty = gy;
-  cursorGlow.style.opacity = '1';
+const glowPreference = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
 
-  addEventListener('pointermove',function(e){
-    tx=e.clientX;
-    ty=e.clientY;
-  },{passive:true});
+addEventListener('pointermove', event => {
+  if (!glowPreference.matches || event.pointerType === 'touch') return;
 
-  function glowLoop(){
-    gx += (tx-gx)*.085;
-    gy += (ty-gy)*.085;
-    cursorGlow.style.left = gx+'px';
-    cursorGlow.style.top = gy+'px';
-    requestAnimationFrame(glowLoop);
-  }
-  glowLoop();
+  cursorGlow.style.transform = `translate3d(${event.clientX}px,${event.clientY}px,0)`;
+  cursorGlow.classList.add('is-visible');
+}, { passive: true });
+
+function hideCursorGlow() {
+  cursorGlow.classList.remove('is-visible');
 }
+
+document.documentElement.addEventListener('pointerleave', hideCursorGlow);
+addEventListener('blur', hideCursorGlow);
+glowPreference.addEventListener('change', hideCursorGlow);
 
 const bigProject = document.querySelector('.big-project');
 if(bigProject && matchMedia('(pointer:fine)').matches){

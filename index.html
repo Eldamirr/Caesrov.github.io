@@ -8,7 +8,7 @@
   <title>Zhenya — Operations &amp; Community Systems</title>
   <link rel="icon" href="assets/zhenya-favicon.png" type="image/png" sizes="64x64">
   <link rel="preconnect" href="https://api.lanyard.rest">
-  <link rel="stylesheet" href="styles.css?v=profile-photo-20261205">
+  <link rel="stylesheet" href="styles.css?v=cursor-glow-20261205">
   <style>
     .featured-stack{display:grid;gap:16px;align-self:stretch}
     .featured-bot{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;min-height:330px;padding:30px;border:1px solid rgba(216,199,255,.24);border-radius:30px;background:radial-gradient(circle at 92% 0%,rgba(164,132,218,.19),transparent 45%),linear-gradient(145deg,rgba(38,32,52,.96),rgba(16,13,23,.98));box-shadow:0 25px 70px rgba(0,0,0,.22);transition:transform .25s,border-color .25s}
@@ -51,7 +51,7 @@
     :root{--bg:#080808;--bg-2:#101010;--panel:#111;--panel-2:#171717;--text:#f6f6f6;--muted:#b2b2b2;--faint:#888;--line-strong:rgba(255,255,255,.24);--accent:#f2f2f2;--accent-2:#c4c4c4;--accent-soft:rgba(255,255,255,.1)}
     .loader{background:#050505}.loader-orb{background:radial-gradient(circle,rgba(255,255,255,.08),transparent 67%)}
     .loader-line i{background:linear-gradient(90deg,#8d8d8d,#fff);box-shadow:0 0 24px rgba(255,255,255,.3)}.loader-meta,.loader-meta b{color:#aaa}
-    .ambient,.cursor-glow{display:none}
+    .ambient{display:none}
     .topbar,.topbar.scrolled{background:rgba(5,5,5,.85);border-color:rgba(255,255,255,.12)}
     .nav-discord,.nav-discord:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);color:#e5e5e5}
     .big-project,.bot-showcase-inner,.role-card,.capability-card,.server-layout-card,.role-group-card,.icon-panel,.icon-tile,.form-shell,.discord-profile{background:rgba(4,4,4,.87);border-color:rgba(255,255,255,.14)}
@@ -113,7 +113,7 @@
 
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
-  <div id="cursorGlow" class="cursor-glow"></div>
+  <div id="cursorGlow" class="cursor-glow" aria-hidden="true"></div>
 
   <header class="topbar">
     <a class="brand" href="#top">zhenya<span>.</span></a>
@@ -510,7 +510,7 @@
     <span>Community · Operations · Systems</span>
   </footer>
 
-  <script src="script.js?v=profile-photo-20261205" defer></script>
+  <script src="script.js?v=cursor-glow-20261205" defer></script>
 
 </body>
 </html>
