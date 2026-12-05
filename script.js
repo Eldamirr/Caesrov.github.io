@@ -118,7 +118,6 @@ addEventListener('scroll',function(){
 },{passive:true});
 
 const cursorGlow = document.getElementById('cursorGlow');
-const heroCopy = document.querySelector('.hero-copy');
 const glowPreference = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
 let pointerFrame = 0;
 let latestPointer;
@@ -131,15 +130,7 @@ addEventListener('pointermove', event => {
 
   pointerFrame = requestAnimationFrame(() => {
     pointerFrame = 0;
-    const {clientX, clientY, target} = latestPointer;
-    const overHero = heroCopy.contains(target);
-    if (overHero) {
-      const bounds = heroCopy.getBoundingClientRect();
-      heroCopy.style.setProperty('--hero-spot-x', `${clientX - bounds.left}px`);
-      heroCopy.style.setProperty('--hero-spot-y', `${clientY - bounds.top}px`);
-    }
-
-    heroCopy.classList.toggle('is-spotlit', overHero);
+    const {clientX, clientY} = latestPointer;
     cursorGlow.style.transform = `translate3d(${clientX}px,${clientY}px,0)`;
     cursorGlow.classList.add('is-visible');
   });
@@ -148,7 +139,6 @@ addEventListener('pointermove', event => {
 function hideCursorGlow() {
   cancelAnimationFrame(pointerFrame);
   pointerFrame = 0;
-  heroCopy.classList.remove('is-spotlit');
   cursorGlow.classList.remove('is-visible');
 }
 

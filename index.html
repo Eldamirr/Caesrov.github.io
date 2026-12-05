@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/zhenya-favicon.png" type="image/png" sizes="64x64">
   <link rel="preconnect" href="https://api.lanyard.rest">
   <link rel="preload" as="image" href="assets/zhenya-ghost.webp" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=ghost-portfolio-20261205">
+  <link rel="stylesheet" href="styles.css?v=ghost-monochrome-20261205">
   <style>
     .featured-stack{display:grid;gap:16px;align-self:stretch}
     .featured-bot{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;min-height:330px;padding:30px;border:1px solid rgba(216,199,255,.24);border-radius:30px;background:radial-gradient(circle at 92% 0%,rgba(164,132,218,.19),transparent 45%),linear-gradient(145deg,rgba(38,32,52,.96),rgba(16,13,23,.98));box-shadow:0 25px 70px rgba(0,0,0,.22);transition:transform .25s,border-color .25s}
@@ -108,11 +108,16 @@
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
   <div id="cursorGlow" class="cursor-glow" aria-hidden="true"></div>
+  <div class="falling-drinks" aria-hidden="true">
+    <span>☕</span>
+    <span>🍵</span>
+    <span>☕</span>
+    <span>🍵</span>
+  </div>
 
   <header class="topbar">
     <a class="brand" href="#top">zhenya<span>.</span></a>
     <nav aria-label="Primary navigation">
-      <a href="#about">about</a>
       <a href="#projects">projects</a>
       <a href="#capabilities">systems</a>
       <a href="#server-designs">design</a>
@@ -168,16 +173,9 @@
       <div class="scroll-hint"><i></i><span>SCROLL TO EXPLORE</span></div>
     </section>
 
-    <section id="about" class="shell about-section" aria-labelledby="about-title">
-      <div class="about-panel reveal">
-        <h2 id="about-title">Behind the <span>Mask.</span></h2>
-        <p>I’m Zhenya. I build the systems that keep Discord communities running, from the bot that handles tickets to the smallest role icon.</p>
-      </div>
-    </section>
-
     <section id="caesrov-bot" class="section shell bot-showcase" aria-labelledby="bot-showcase-title">
       <div class="bot-showcase-inner">
-        <div class="bot-showcase-copy">
+        <div class="bot-showcase-copy reveal">
           <p class="eyebrow">MY BIGGEST PROJECT</p>
           <h2 id="bot-showcase-title">Meet Caesrov<span>.</span></h2>
           <p>Caesrov is my own Discord bot, created to bring the tools a community needs into one place. From server management to message building, it’s designed to make running a community simpler and more organized. I plan to make Caesrov the main bot for the servers I work with.</p>
@@ -314,7 +312,7 @@
     
 
     <section id="capabilities" class="section shell capability-section">
-      <div class="section-title">
+      <div class="section-title reveal">
         <p class="eyebrow">WHAT I BUILD</p>
         <h2>Community systems<span>.</span></h2>
       </div>
@@ -537,7 +535,7 @@
     <span>Community · Operations · Systems</span>
   </footer>
 
-  <script src="script.js?v=ghost-portfolio-20261205" defer></script>
+  <script src="script.js?v=ghost-monochrome-20261205" defer></script>
 
 </body>
 </html>
