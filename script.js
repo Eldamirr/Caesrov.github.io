@@ -68,7 +68,7 @@ function enterPortfolio(){
 function startWritingReveal(){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const headings = [...document.querySelectorAll('main h1, main h2, main h3, main h4')];
+  const headings = document.querySelectorAll('main :is(h1,h2,h3,h4,h5,h6,[role=heading],.role-group-head > span:first-child)');
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
@@ -77,11 +77,11 @@ function startWritingReveal(){
     }
   }, {threshold:.2});
 
-  headings.filter((_, index) => index % 2 === 0).forEach(heading => observer.observe(heading));
+  headings.forEach(heading => observer.observe(heading));
 }
 
 function typeHeading(heading){
-  heading.setAttribute('aria-label', heading.textContent.replace(/\s+/g,' ').trim());
+  (heading.closest('summary') || heading).setAttribute('aria-label', heading.textContent.replace(/\s+/g,' ').trim());
   const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
   const textNodes = [];
   while (walker.nextNode()) textNodes.push(walker.currentNode);
