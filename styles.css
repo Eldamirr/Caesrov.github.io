@@ -380,7 +380,7 @@ html,body{background:#080809!important;background-image:none!important}
 .role-design-board-v2 .role-accordion summary::-webkit-details-marker{display:none}
 .role-design-board-v2 .role-accordion summary:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:5px}
 .role-design-board-v2 .role-toggle{font-size:20px;line-height:1;display:inline-block;transition:transform .2s}
-.role-design-board-v2 .role-accordion:not([open]) .role-toggle{transform:rotate(90deg)}
+.role-design-board-v2 .role-accordion:not([open]) .role-toggle{transform:rotate(-90deg)}
 .role-design-board-v2 .role-accordion:not([open]) summary{margin-bottom:0;padding-bottom:0;border-bottom:0}
 .role-design-board-v2 .role-accordion:not([open]){padding-bottom:16px}
 .role-design-board-v2 .rank-list{padding-top:5px}
