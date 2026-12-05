@@ -55,13 +55,20 @@ function startRevealSystem(){
 }
 
 function enterPortfolio(){
-  document.body.classList.remove('loading');
+  document.body.classList.remove('loading', 'intro-ready');
   document.body.classList.add('site-ready');
   startRevealSystem();
 }
 
 if(showIntro){
-  setTimeout(enterPortfolio, 1150);
+  const portrait = document.querySelector('.loader-portrait');
+  const portraitReady = portrait.decode().catch(() => {});
+  const portraitDeadline = new Promise(resolve => setTimeout(resolve, 320));
+
+  Promise.race([portraitReady, portraitDeadline]).then(() => {
+    document.body.classList.add('intro-ready');
+    setTimeout(enterPortfolio, 1850);
+  });
 } else {
   enterPortfolio();
 }
