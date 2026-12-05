@@ -1,8 +1,5 @@
-document.body.classList.add('loading');
-
-const loader = document.getElementById('loader');
-const loaderBar = document.getElementById('loaderBar');
-const loaderPct = document.getElementById('loaderPct');
+const showIntro = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.body.classList.toggle('loading', showIntro);
 
 const counted = new WeakSet();
 function animateCount(el){
@@ -57,26 +54,17 @@ function startRevealSystem(){
   });
 }
 
-let progress = 0;
-const loaderTimer = setInterval(function(){
-  progress += Math.max(2, Math.round((100-progress)*0.14));
-  if(progress > 100) progress = 100;
-  loaderBar.style.width = progress + '%';
-  loaderPct.textContent = progress + '%';
+function enterPortfolio(){
+  document.body.classList.remove('loading');
+  document.body.classList.add('site-ready');
+  startRevealSystem();
+}
 
-  if(progress >= 100){
-    clearInterval(loaderTimer);
-    setTimeout(function(){
-      loader.classList.add('done');
-      document.body.classList.remove('loading');
-
-      requestAnimationFrame(function(){
-        document.body.classList.add('site-ready');
-        startRevealSystem();
-      });
-    },260);
-  }
-},45);
+if(showIntro){
+  setTimeout(enterPortfolio, 1150);
+} else {
+  enterPortfolio();
+}
 
 async function hydrateB64Icons(){
   const icons = Array.from(document.querySelectorAll('.b64-icon[data-b64]'));

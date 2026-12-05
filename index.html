@@ -8,7 +8,7 @@
   <title>Zhenya | Operations &amp; Community Systems</title>
   <link rel="icon" href="assets/zhenya-favicon.png" type="image/png" sizes="64x64">
   <link rel="preconnect" href="https://api.lanyard.rest">
-  <link rel="stylesheet" href="styles.css?v=portfolio-copy-20261205">
+  <link rel="stylesheet" href="styles.css?v=ghost-intro-20261205">
   <style>
     .featured-stack{display:grid;gap:16px;align-self:stretch}
     .featured-bot{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;min-height:330px;padding:30px;border:1px solid rgba(216,199,255,.24);border-radius:30px;background:radial-gradient(circle at 92% 0%,rgba(164,132,218,.19),transparent 45%),linear-gradient(145deg,rgba(38,32,52,.96),rgba(16,13,23,.98));box-shadow:0 25px 70px rgba(0,0,0,.22);transition:transform .25s,border-color .25s}
@@ -49,8 +49,6 @@
     main{position:relative;z-index:1}
     /* Monochrome theme */
     :root{--bg:#080808;--bg-2:#101010;--panel:#111;--panel-2:#171717;--text:#f6f6f6;--muted:#b2b2b2;--faint:#888;--line-strong:rgba(255,255,255,.24);--accent:#f2f2f2;--accent-2:#c4c4c4;--accent-soft:rgba(255,255,255,.1)}
-    .loader{background:#050505}.loader-orb{background:radial-gradient(circle,rgba(255,255,255,.08),transparent 67%)}
-    .loader-line i{background:linear-gradient(90deg,#8d8d8d,#fff);box-shadow:0 0 24px rgba(255,255,255,.3)}.loader-meta,.loader-meta b{color:#aaa}
     .ambient{display:none}
     .topbar,.topbar.scrolled{background:rgba(5,5,5,.85);border-color:rgba(255,255,255,.12)}
     .nav-discord,.nav-discord:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);color:#e5e5e5}
@@ -87,14 +85,6 @@
     .marquee-track span{white-space:nowrap}.marquee-track i{color:#757575}
     @media(max-width:650px){.marquee-wrap{width:calc(100% - 32px);padding:23px 0}.marquee-label{margin-bottom:17px}.marquee-track{font-size:13px;gap:18px}}
   
-    /* Critical appearance and six-card fallback, independent of external CSS cache */
-    .loader{background:#050505!important}
-    .loader .loader-inner{background:#101011!important;border-color:rgba(255,255,255,.18)!important;box-shadow:0 24px 90px rgba(0,0,0,.58)!important}
-    .loader .loader-kicker{background:#19191b!important;border-color:#353538!important;color:#c9c9cd!important}
-    .loader .loader-dot{background:#fff!important;box-shadow:0 0 8px rgba(255,255,255,.4)!important}
-    .loader .loader-brand span{color:#eee!important}
-    .loader .loader-subtitle,.loader .loader-meta,.loader .loader-meta b{color:#a7a7ac!important}
-    .loader .loader-line i{background:linear-gradient(90deg,#808080,#fff)!important}
     #currentGrid > .extra-current{display:none!important}
     #currentGrid.expanded > .extra-current{display:flex!important}
 </style>
@@ -103,11 +93,14 @@
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   
   <div id="loader" class="loader" aria-hidden="true">
-    <div class="loader-orb"></div>
+    <div class="loader-visual">
+      <img class="loader-portrait" src="assets/zhenya-intro.webp" width="1317" height="1194" alt="" fetchpriority="high">
+    </div>
+    <div class="loader-frame"></div>
     <div class="loader-inner">
-      <div class="loader-kicker"><span class="loader-dot"></span> ZHENYAVNOV</div><div class="loader-brand">zhenya<span>.</span></div><div class="loader-subtitle">COMMUNITY ARCHITECTURE &amp; OPERATIONS</div>
-      <div class="loader-line"><i id="loaderBar"></i></div>
-      <div class="loader-meta"><span>PREPARING PORTFOLIO</span><b id="loaderPct">0%</b></div>
+      <div class="loader-brand">Zhenya<span>.</span></div>
+      <div class="loader-subtitle">Community systems &amp; operations</div>
+      <div class="loader-status"><span>Loading portfolio</span><span class="loader-line"></span></div>
     </div>
   </div>
 
@@ -526,7 +519,7 @@
     <span>Community · Operations · Systems</span>
   </footer>
 
-  <script src="script.js?v=reborn-legacies-20261205" defer></script>
+  <script src="script.js?v=ghost-intro-20261205" defer></script>
 
 </body>
 </html>
