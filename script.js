@@ -1,3 +1,7 @@
+/*!
+ * © 2026 Zhenya (@zhenyavnov). All rights reserved.
+ * Do not copy, reuse or redistribute this code without permission.
+ */
 const showIntro = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.body.classList.toggle('loading', showIntro);
 
