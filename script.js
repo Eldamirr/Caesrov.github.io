@@ -68,7 +68,10 @@ function enterPortfolio(){
 function startWritingReveal(){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const headings = document.querySelectorAll('main :is(h1,h2,h3,h4,h5,h6,[role=heading],.role-group-head > span:first-child)');
+  const headings = document.querySelectorAll([
+    'main :is(h1,h2,h3,h4,h5,h6,[role=heading],.role-group-head > span:first-child)',
+    'main :is(.eyebrow,.group-kicker,.marquee-label,.role-label,.project-head > span,.card-top > span)',
+  ].join(', '));
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
@@ -81,10 +84,19 @@ function startWritingReveal(){
 }
 
 function typeHeading(heading){
-  (heading.closest('summary') || heading).setAttribute('aria-label', heading.textContent.replace(/\s+/g,' ').trim());
+  const label = heading.textContent.replace(/\s+/g,' ').trim();
+  const namedElement = heading.closest('summary,h1,h2,h3,h4,h5,h6,[role=heading]');
+  if (namedElement) namedElement.setAttribute('aria-label', label);
   const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
   const textNodes = [];
   while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+  if (!namedElement) {
+    const accessibleText = document.createElement('span');
+    accessibleText.className = 'typing-accessible-text';
+    accessibleText.textContent = label;
+    heading.prepend(accessibleText);
+  }
 
   let position = 0;
   const startDelay = heading.tagName === 'H1' ? 250 : 100;

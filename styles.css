@@ -687,6 +687,10 @@ html,body{background:#080809!important;background-image:none!important}
 }
 
 .typed-letter{font:inherit;color:inherit}
+.typing-accessible-text{
+  position:absolute;width:1px;height:1px;padding:0;overflow:hidden;
+  clip-path:inset(50%);white-space:nowrap;
+}
 @media(prefers-reduced-motion:no-preference){
   .typed-letter{animation:typed-letter-in 1ms var(--letter-delay) both}
 }
