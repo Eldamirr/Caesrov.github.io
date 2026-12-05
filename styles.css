@@ -68,9 +68,7 @@ img{max-width:100%;display:block}
 .discord-profile.hero-presence{grid-column:1/-1;justify-self:start;margin:0}
 .discord-profile:hover{transform:translateY(-2px);border-color:var(--line-strong);background:rgba(255,255,255,.04)}
 .avatar-wrap{width:56px;height:56px;border-radius:16px;position:relative;overflow:visible;flex:0 0 auto}
-.avatar-wrap img,.avatar-fallback{width:56px;height:56px;border-radius:16px;object-fit:cover;background:#1a1424;border:1px solid rgba(255,255,255,.08)}
-.avatar-wrap img{display:none}
-.avatar-fallback{display:grid;place-items:center;font-size:24px}
+.avatar-wrap img{display:block;width:100%;height:100%;border-radius:inherit;object-fit:cover;object-position:70% 50%;background:#111;border:1px solid rgba(255,255,255,.08)}
 .status-dot{position:absolute;right:-4px;bottom:-4px;width:15px;height:15px;border-radius:50%;border:3px solid #0e0a15;background:#6c6574}
 .status-dot.online{background:#23a55a}.status-dot.idle{background:#f0b232}.status-dot.dnd{background:#f23f43}.status-dot.offline{background:#80848e}
 .discord-profile-copy{min-width:0;flex:1}.profile-top{display:flex;align-items:center;gap:12px}.profile-top strong{font-size:17px}.profile-top span{font-size:11px;text-transform:uppercase;letter-spacing:.11em;color:#8f879c}.discord-profile-copy small{display:block;color:#847c91;margin-top:5px;font-size:13px}.profile-arrow{color:#9288a2;font-size:18px}
@@ -147,7 +145,7 @@ fieldset{border:0;padding:0;margin:0}.choice-grid{display:grid;grid-template-col
 }
 @media(max-width:680px){
   .shell{width:min(calc(100% - 28px),var(--max))}.section{padding:94px 0}.topbar{height:58px;top:10px;border-radius:18px}.nav-discord{font-size:0;padding:9px 11px}.nav-discord span{font-size:13px}.brand{font-size:20px}
-  .hero{min-height:auto;padding-top:104px;padding-bottom:82px}.hero-copy h1{font-size:clamp(54px,17vw,78px)}.hero-text{font-size:16px}.hero-actions{gap:18px}.discord-profile{width:100%;padding:15px 16px;gap:14px}.avatar-wrap,.avatar-wrap img,.avatar-fallback{width:50px;height:50px}.profile-top strong{font-size:16px}.profile-top span{font-size:9px}.discord-profile-copy small{font-size:12px}
+  .hero{min-height:auto;padding-top:104px;padding-bottom:82px}.hero-copy h1{font-size:clamp(54px,17vw,78px)}.hero-text{font-size:16px}.hero-actions{gap:18px}.discord-profile{width:100%;padding:15px 16px;gap:14px}.avatar-wrap{width:50px;height:50px}.profile-top strong{font-size:16px}.profile-top span{font-size:9px}.discord-profile-copy small{font-size:12px}
   .big-project{min-height:450px;border-radius:26px;padding:21px}.project-main h2{font-size:66px}.project-stats strong{font-size:21px}
   .section-heading h2,.section-title h2,.contact-intro h2,.icon-copy h2{font-size:52px}.section-copy p{font-size:17px}
   .stats-line{grid-template-columns:1fr}.stat,.stat+.stat{border-left:0;border-top:1px solid var(--line);padding:25px 0;min-height:0}.stat:first-child{border-top:0}.stat strong{font-size:34px}

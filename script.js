@@ -183,19 +183,6 @@ async function loadDiscord(){
 
     const dot = document.getElementById('statusDot');
     dot.className = 'status-dot '+status;
-
-    if(user.avatar){
-      const ext = user.avatar.indexOf('a_')===0 ? 'gif' : 'webp';
-      const url =
-        'https://cdn.discordapp.com/avatars/'+user.id+'/'+user.avatar+'.'+ext+'?size=256';
-      const img = document.getElementById('discordAvatar');
-
-      img.onload=function(){
-        img.style.display='block';
-        document.getElementById('avatarFallback').style.display='none';
-      };
-      img.src=url;
-    }
   }catch(err){
     document.getElementById('discordStatus').textContent='status unavailable';
   }
