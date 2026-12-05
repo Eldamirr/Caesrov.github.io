@@ -58,6 +58,24 @@ function enterPortfolio(){
   document.body.classList.remove('loading', 'intro-ready');
   document.body.classList.add('site-ready');
   startRevealSystem();
+  startWritingReveal();
+}
+
+function startWritingReveal(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const targets = document.querySelectorAll(
+    'main :is(h2,h3,h4,p,.card-highlight,.card-top span,.card-context,.stat > span,.rank-list li > span,.server-channel > span,.server-layout-head > span,.role-group-head > span:first-child,.capability-tags > span), .footer span'
+  );
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-writing');
+      observer.unobserve(entry.target);
+    }
+  }, {threshold:.15});
+
+  targets.forEach(target => observer.observe(target));
 }
 
 if(showIntro){

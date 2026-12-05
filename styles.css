@@ -732,3 +732,14 @@ html,body{background:#080809!important;background-image:none!important}
   from{clip-path:inset(-.12em 100% -.22em -.12em)}
   to{clip-path:inset(-.12em -.12em -.22em -.12em)}
 }
+
+@media(prefers-reduced-motion:no-preference){
+  .site-ready :is(main,.footer) .is-writing{
+    animation:heading-type .72s steps(24,end) both;
+  }
+  .site-ready main h2.is-writing{animation-duration:.9s}
+  .site-ready main p.is-writing{animation-duration:.88s;animation-delay:.09s}
+  .site-ready main .hero-copy.visible .hero-text.is-writing{
+    animation:heading-type .78s 1.04s steps(30,end) both;
+  }
+}
