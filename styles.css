@@ -130,7 +130,7 @@ img{max-width:100%;display:block}
 .hero .hero-copy{position:relative;border-color:rgba(255,255,255,.16);border-left:2px solid #888}
 .hero-copy::before{
   content:"";position:absolute;right:24px;bottom:26px;width:28px;height:28px;
-  pointer-events:none;opacity:.55;background:url("assets/zhenya-cursor.png") center / contain no-repeat;
+  pointer-events:none;opacity:.55;background:none;
 }
 .hero .hero-copy .eyebrow{color:#d0d0d0}
 .hero .hero-presence .avatar-wrap img{border-color:rgba(210,210,210,.42)}
@@ -612,11 +612,11 @@ html,body{background:#080809!important;background-image:none!important}
 
 @media (hover:hover) and (pointer:fine){
   body{
-    --ghost-cursor:url("assets/zhenya-cursor.png") 14 2;
-    cursor:var(--ghost-cursor),auto;
+    
+    cursor:auto;
   }
   a[href],button:not(:disabled),.choice span,.role-design-board-v2 .role-accordion summary{
-    cursor:var(--ghost-cursor),pointer;
+    cursor:pointer;
   }
   input[type="text"],input[type="email"],textarea{cursor:text}
 }
