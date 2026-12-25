@@ -204,20 +204,6 @@ document.documentElement.addEventListener('pointerleave', hideCursorGlow);
 addEventListener('blur', hideCursorGlow);
 glowPreference.addEventListener('change', hideCursorGlow);
 
-const bigProject = document.querySelector('.big-project');
-if(bigProject && matchMedia('(pointer:fine)').matches){
-  bigProject.addEventListener('pointermove',function(e){
-    const r = bigProject.getBoundingClientRect();
-    const x = (e.clientX-r.left)/r.width-.5;
-    const y = (e.clientY-r.top)/r.height-.5;
-    bigProject.style.transform =
-      'translateY(-8px) perspective(900px) rotateX('+(-y*2.5)+'deg) rotateY('+(x*2.5)+'deg)';
-  });
-  bigProject.addEventListener('pointerleave',function(){
-    bigProject.style.transform='';
-  });
-}
-
 const statuses = {
   online:'online',
   idle:'idle',
@@ -300,17 +286,54 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
   });
 });
 
-/* Interactive touches: cursor spotlight, scroll indicator and active section links */
-const portfolioCards = document.querySelectorAll('#currentGrid .role-card');
-if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
-  portfolioCards.forEach(card => {
-    card.addEventListener('pointermove', event => {
-      const bounds = card.getBoundingClientRect();
-      card.style.setProperty('--spot-x', (event.clientX - bounds.left) + 'px');
-      card.style.setProperty('--spot-y', (event.clientY - bounds.top) + 'px');
-    }, {passive:true});
-  });
-}
+/* Reactive cream-and-gold surfaces: one pointer update per animation frame. */
+const reactiveSurfaces = document.querySelectorAll([
+  '.big-project', '.role-card', '.capability-card', '.server-layout-card',
+  '.role-group-card', '.icon-tile', '.bot-showcase-inner', '.discord-profile',
+  '.retired-row', '.hero-copy'
+].join(','));
+const reactivePreference = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+reactiveSurfaces.forEach(surface => {
+  surface.classList.add('reactive-surface');
+  const tilts = surface.matches('.big-project, .role-card');
+  if (tilts) surface.dataset.tilt = '';
+  let frame = 0;
+  let latest = null;
+
+  function reset(){
+    cancelAnimationFrame(frame);
+    frame = 0;
+    latest = null;
+    surface.style.removeProperty('--spot-x');
+    surface.style.removeProperty('--spot-y');
+    surface.style.removeProperty('--tilt-x');
+    surface.style.removeProperty('--tilt-y');
+  }
+
+  surface.addEventListener('pointermove', event => {
+    if (!reactivePreference.matches || event.pointerType === 'touch') return;
+    latest = {x:event.clientX, y:event.clientY};
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      if (!latest || !reactivePreference.matches) return;
+      const rect = surface.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const x = Math.max(0, Math.min(1, (latest.x - rect.left) / rect.width));
+      const y = Math.max(0, Math.min(1, (latest.y - rect.top) / rect.height));
+      surface.style.setProperty('--spot-x', (x * 100).toFixed(2) + '%');
+      surface.style.setProperty('--spot-y', (y * 100).toFixed(2) + '%');
+      if(tilts){
+        surface.style.setProperty('--tilt-x', ((.5-y)*4).toFixed(2)+'deg');
+        surface.style.setProperty('--tilt-y', ((x-.5)*4).toFixed(2)+'deg');
+      }
+    });
+  }, {passive:true});
+  surface.addEventListener('pointerleave', reset, {passive:true});
+  surface.addEventListener('pointercancel', reset, {passive:true});
+  reactivePreference.addEventListener('change', reset);
+});
+
 const scrollProgress = document.getElementById('scrollProgress');
 function updateScrollProgress(){
   if(!scrollProgress) return;

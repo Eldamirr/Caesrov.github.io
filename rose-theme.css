@@ -132,3 +132,144 @@ form label>span,fieldset legend,form em{color:var(--muted)}
   .hero .hero-presence .avatar-wrap,.hero .hero-presence .avatar-wrap img{width:58px;height:58px}
   .hero-copy::before{opacity:.14;width:96px;bottom:6px;right:9px}
 }
+
+
+/* Champagne-gold micro-interactions. Decorative only: no extra achievement labels. */
+:root{
+  --react-gold:#b49757;
+  --react-border:#b89a5c;
+  --react-shadow:0 12px 30px #7760371c,0 3px 9px #a88c5518,inset 0 0 0 2px #fffaf05c;
+  --react-spot:radial-gradient(340px circle at var(--spot-x,50%) var(--spot-y,50%),#e6ce9438 0%,#eddbad12 40%,transparent 73%);
+}
+.reactive-surface{
+  --spot-x:50%;--spot-y:50%;--tilt-x:0deg;--tilt-y:0deg;
+  transition:opacity .55s var(--ease),filter .55s var(--ease),transform .3s var(--ease),
+    border-color .25s ease,box-shadow .3s ease!important;
+}
+.current-grid .role-card::after,.icon-panel::after{
+  border-color:#c7ae78;
+  width:12px;height:12px;transition:width .25s var(--ease),height .25s var(--ease),border-color .25s;
+}
+.current-grid .role-card::before{
+  content:"";position:absolute;inset:auto auto 13px 13px;width:10px;height:10px;
+  border-left:1px solid #c7ae78;border-bottom:1px solid #c7ae78;border-radius:0 0 0 2px;
+  opacity:.75;z-index:0;pointer-events:none;background:none;
+  transition:width .25s var(--ease),height .25s var(--ease),border-color .25s,opacity .25s;
+}
+.current-grid .role-card .card-top b{
+  display:inline-grid;place-items:center;flex:0 0 28px;width:28px;height:28px;
+  border:1px solid #d8c6a2;border-radius:8px;color:#98733b;line-height:1;
+  background:#f9f2e3;transition:transform .28s var(--ease),background .25s,border-color .25s,color .25s;
+}
+.current-grid .role-card .discord-pill{transition:background .25s,border-color .25s,color .25s}
+.project-orbit{border-color:#d6c29a;transition:transform .5s var(--ease),border-color .3s}
+.project-open span,.profile-arrow{display:inline-block;transition:transform .25s var(--ease),color .25s}
+.capability-icon,.bot-feature-icon,.bot-showcase-art img,.icon-tile img,.avatar-wrap img{
+  transition:transform .32s var(--ease),filter .32s ease,box-shadow .25s,border-color .25s,background .25s;
+}
+.icon-tile::after{background:linear-gradient(140deg,#e7cd8b2a,transparent 58%);pointer-events:none}
+.role-group-card::after{background:linear-gradient(120deg,transparent 18%,#edd39835 48%,transparent 76%)}
+.scroll-progress{background:linear-gradient(90deg,#d9c48e,#a78237)}
+.cursor-glow{background:radial-gradient(circle closest-side,#c9ad6a30,transparent 68%)}
+.topbar nav a{position:relative}
+.topbar nav a::after{
+  content:"";position:absolute;left:8px;right:8px;bottom:2px;height:1px;
+  background:#b99a5e;transform:scaleX(0);transform-origin:center;transition:transform .23s var(--ease);
+}
+.topbar nav a:is(:hover,:focus-visible,.is-active)::after{transform:scaleX(1)}
+.primary-btn,.nav-discord,.view-all,.form-bottom button,.sent-state button{
+  transition:transform .22s var(--ease),box-shadow .25s,border-color .25s,background .25s,color .25s;
+}
+.primary-btn span,.nav-discord span{display:inline-block;transition:transform .25s var(--ease)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #a68a4d;outline-offset:4px}
+.current-grid .role-card:focus-visible,.hero .discord-profile:focus-visible,.featured-stack .big-project:focus-visible{
+  border-color:#b89a5c!important;box-shadow:var(--react-shadow)!important;
+}
+@media (hover:hover) and (pointer:fine){
+  .reactive-surface:hover{
+    background:var(--react-spot),linear-gradient(145deg,#faf6e9,#f2e9d4)!important;
+    border-color:var(--react-border)!important;
+    box-shadow:var(--react-shadow)!important;
+  }
+  #role-design .role-design-board-v2 .role-accordion:hover{
+    background:var(--react-spot),linear-gradient(145deg,#faf6e9,#f2e9d4)!important;
+    border-color:var(--react-border)!important;box-shadow:var(--react-shadow)!important;
+  }
+  .current-grid .role-card:hover::before,.current-grid .role-card:focus-visible::before{
+    width:17px;height:17px;opacity:1;border-color:#a8843f;
+  }
+  .current-grid .role-card:hover::after,.current-grid .role-card:focus-visible::after,
+  .icon-panel:hover::after{width:17px;height:17px;border-color:#a8843f}
+  .current-grid .role-card:hover .card-top b,.current-grid .role-card:focus-visible .card-top b{
+    color:#76551f;background:#ead8ae;border-color:#b89a5c;
+  }
+  .current-grid .role-card:hover .discord-pill,.current-grid .role-card:focus-visible .discord-pill{
+    background:#e9d8b0;color:#685021;border-color:#c4a86d;
+  }
+  .big-project:hover .project-orbit{border-color:#bea369}
+  .big-project:hover .project-open,.discord-profile:hover .profile-arrow{color:#89662b}
+  .role-accordion:hover .role-group-head{border-color:#c6ae77}
+  .server-channel{border-radius:8px;transition:background .2s,transform .2s,color .2s}
+  .server-channel:hover{background:#e8d9b636;color:#81612c;transform:translateX(3px)}
+  .capability-card:hover .capability-icon,.bot-feature-item:hover .bot-feature-icon{
+    background:#e9d8b0;border-color:#c3a86b;color:#795b27;box-shadow:0 4px 12px #a88c5520;
+  }
+  .icon-tile:hover{background:var(--react-spot),#f5ecd7!important;box-shadow:var(--react-shadow)!important;border-color:#b89a5c!important}
+  .icon-tile:hover img{filter:drop-shadow(0 9px 10px #8e713b30)}
+  .primary-btn:hover,.nav-discord:hover,.view-all:hover,.form-bottom button:hover,.sent-state button:hover{
+    box-shadow:0 7px 17px #9f814235;border-color:#af8c47;
+  }
+  .view-all:hover{background:#ecdebd}
+  .contact-links a:hover{color:#936c2e;background:#efdfb627}
+  .contact-links a:hover b{color:#89662b}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .reactive-surface:is(.role-card,.capability-card,.server-layout-card,.role-group-card,.discord-profile,.retired-row):hover{transform:translateY(-4px)}
+  .reactive-surface[data-tilt]:hover{
+    transform:perspective(1000px) translateY(-5px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  }
+  .reactive-surface.big-project[data-tilt]:hover{
+    transform:perspective(1200px) translateY(-6px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  }
+  .current-grid .role-card:hover .card-top b{transform:translate(1px,-1px)}
+  .big-project:hover .project-open span,.discord-profile:hover .profile-arrow{transform:translate(3px,-2px)}
+  .big-project:hover .orbit-a{transform:translate(-9px,9px) scale(1.05)}
+  .big-project:hover .orbit-b{transform:translate(-4px,4px) scale(1.06)}
+  .icon-tile:hover{transform:translateY(-4px)}
+  .icon-tile:hover img{transform:scale(1.085)}
+  .capability-card:hover .capability-icon,.bot-feature-item:hover .bot-feature-icon{transform:translateY(-3px) scale(1.035)}
+  .bot-showcase-inner:hover .bot-showcase-art img{transform:translateY(-3px)}
+  .discord-profile:hover .avatar-wrap img{transform:scale(1.04)}
+  .primary-btn:hover,.nav-discord:hover,.view-all:hover,.form-bottom button:hover,.sent-state button:hover{transform:translateY(-2px)}
+  .primary-btn:hover span,.nav-discord:hover span{transform:translate(2px,-1px)}
+}
+:is(.role-card,.big-project,.discord-profile,.primary-btn,.nav-discord,.view-all,.form-bottom button,.sent-state button):active{
+  transform:scale(.985)!important;box-shadow:0 2px 6px #947c4920!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .reactive-surface,.reactive-surface *,.primary-btn,.nav-discord,.view-all,.form-bottom button,.sent-state button,
+  .topbar nav a::after,.scroll-progress{transition:none!important;animation:none!important}
+  .reactive-surface:hover,.reactive-surface:active,.reactive-surface:hover img,
+  .reactive-surface:hover .card-top b,.reactive-surface:hover .project-open span,
+  .reactive-surface:hover .project-orbit,.reactive-surface .server-channel:hover,
+  .primary-btn:hover,.primary-btn:active,.nav-discord:hover,.nav-discord:active,
+  .view-all:hover,.view-all:active,.form-bottom button:hover,.form-bottom button:active,
+  .sent-state button:hover,.sent-state button:active{transform:none!important}
+}
+
+/* Fine corner inlays on the preview and capability cards. */
+.capability-card,.server-layout-card,.retired-row{position:relative}
+.capability-card::before,.server-layout-card::before,.retired-row::before{
+  content:"";position:absolute;top:11px;right:11px;width:9px;height:9px;
+  border-top:1px solid #d5bc87;border-right:1px solid #d5bc87;border-radius:0 2px 0 0;
+  pointer-events:none;transition:width .25s var(--ease),height .25s var(--ease),border-color .25s;
+}
+@media (hover:hover) and (pointer:fine){
+  .capability-card:hover::before,.server-layout-card:hover::before,.retired-row:hover::before{
+    width:15px;height:15px;border-color:#ad8d4e;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .capability-card::before,.server-layout-card::before,.retired-row::before,
+  .current-grid .role-card::before,.current-grid .role-card::after,.icon-panel::after{transition:none!important}
+}
