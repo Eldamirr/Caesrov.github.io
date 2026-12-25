@@ -120,7 +120,7 @@ function typeHeading(heading){
 
 if(showIntro){
   const portrait = document.querySelector('.loader-portrait');
-  const portraitReady = portrait.decode().catch(() => {});
+  const portraitReady = portrait ? portrait.decode().catch(() => {}) : Promise.resolve();
   const portraitDeadline = new Promise(resolve => setTimeout(resolve, 320));
 
   Promise.race([portraitReady, portraitDeadline]).then(() => {
@@ -239,6 +239,20 @@ async function loadDiscord(){
     const data = json.data;
     const user = data.discord_user;
     const status = data.discord_status || 'offline';
+
+    // Keep the portfolio portrait in sync with the current Discord profile.
+    const avatar = document.getElementById('discordAvatar');
+    if(avatar && typeof user.avatar === 'string' && /^(?:a_)?[a-f0-9]{32}$/i.test(user.avatar)){
+      const extension = user.avatar.startsWith('a_') ? 'gif' : 'webp';
+      const url = `https://cdn.discordapp.com/avatars/1019613116209823874/${user.avatar}.${extension}?size=128`;
+      if(avatar.getAttribute('src') !== url){
+        avatar.onerror = () => {
+          avatar.onerror = null;
+          avatar.src = 'assets/zhenya-profile.webp';
+        };
+        avatar.src = url;
+      }
+    }
 
     document.getElementById('discordName').textContent =
       user.global_name || user.display_name || 'Caesrov';
